@@ -14,6 +14,8 @@
     "@testing-library/user-event": "^13.5.0",
     "emailjs": "^4.0.2",
     "gh-pages": "^3.2.3",
+    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^6.0.227",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-icons": "^4.3.1",
