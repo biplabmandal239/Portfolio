@@ -2,14 +2,14 @@ import { css, DefaultTheme } from 'styled-components';
 
 export const palette = {
   dark: {
-    bg: '#1C1C27',
-    bgLight: '#1C1E27',
-    primary: '#854CE6',
+    bg: '#090D18',
+    bgLight: '#192238',
+    primary: '#91A7FF',
     textPrimary: '#F2F3F4',
     textSecondary: '#B1B2B3',
-    card: '#171721',
-    cardLight: '#191924',
-    button: '#854CE6',
+    card: '#101726',
+    cardLight: '#141D31',
+    button: '#91A7FF',
     white: '#FFFFFF',
     black: '#000000',
     overlay: '#000000A7',
@@ -19,7 +19,7 @@ export const palette = {
   light: {
     bg: '#FFFFFF',
     bgLight: '#F0F0F0',
-    primary: '#BE1ADB',
+    primary: '#3854BE',
     textPrimary: '#111111',
     textSecondary: '#48494A',
     card: '#FFFFFF',
@@ -73,8 +73,7 @@ export const media = {
 } as const;
 
 export const gradients = {
-  primary:
-    'linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%)',
+  primary: 'linear-gradient(120deg, #405ed4, #654bd8)',
   appAccent:
     'linear-gradient(38.73deg, rgba(204, 0, 187, 0.15) 0%, rgba(201, 32, 184, 0) 50%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 70, 209, 0.15) 100%)',
   projectAccent:

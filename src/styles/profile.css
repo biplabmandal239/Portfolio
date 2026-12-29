@@ -1,0 +1,81 @@
+.profile-grid,
+.job {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 32px;
+}
+.profile-grid article,
+.job > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profile-grid h3,
+.period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.block h3 {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+.profile-grid svg,
+.period,
+footer a:hover {
+  color: var(--accent);
+}
+.profile-grid .chips span {
+  font-size: 14px;
+  padding: 7px 13px;
+}
+.focus-skill {
+  background: linear-gradient(130deg, var(--glow), transparent 72%), var(--panel);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.focus-skill p {
+  font-size: 15px;
+}
+.focus-skill .chips {
+  margin-top: auto;
+}
+.focus-skill .chips span:first-child {
+  color: var(--accent);
+}
+.period {
+  font-weight: 650;
+  font-size: 14px;
+}
+.block .job {
+  grid-template-columns: 1fr 2fr;
+}
+.company-logo {
+  width: clamp(88px, 10vw, 104px);
+  height: auto;
+  object-fit: contain;
+  padding: 6px;
+  background: #101728;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+footer.wrap {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0 42px;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 740px) {
+  .profile-grid,
+  .block .job {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  footer.wrap {
+    flex-direction: column;
+  }
+}

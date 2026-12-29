@@ -1,36 +1,65 @@
-import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import { HiSparkles } from 'react-icons/hi';
 import { ChatbotMessage } from '../../types/chatbot';
-import {
-  MessageBubble,
-  MessageRow,
-  MessageTime,
-  ResumeDownloadLink
-} from './style';
+import { chatbotProfile } from '../../data/chatbotProfile';
+import ChatLink from './ChatLink';
+import { parseReply } from './replyLinks';
 
-interface ChatMessageProps {
-  cvDownloadPath: string;
-  message: ChatbotMessage;
+const clock = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+
+function Reply({ text, actionHref }: { text: string; actionHref?: string }) {
+  return (
+    <>
+      {parseReply(text, actionHref).map(({ bullet, parts }, index) => (
+        <p key={index} className={bullet ? 'bullet' : undefined}>
+          {parts.map((part) =>
+            typeof part === 'string' ? (
+              part
+                .split(/\*\*(.+?)\*\*/g)
+                .map((value, i) => (i % 2 ? <strong key={i}>{value}</strong> : value))
+            ) : (
+              <ChatLink key={part.href} {...part} />
+            )
+          )}
+        </p>
+      ))}
+    </>
+  );
 }
 
-const formatMessageTime = (value: string): string =>
-  new Date(value).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit'
-  });
-
-const ChatMessage = ({ cvDownloadPath, message }: ChatMessageProps) => (
-  <MessageRow $role={message.role}>
-    <MessageBubble $role={message.role}>
-      {message.content}
-      {message.showResumeDownload && message.role === 'assistant' && (
-        <ResumeDownloadLink href={cvDownloadPath} download="Biplab-Mandal-CV.pdf">
-          <DownloadRoundedIcon fontSize="small" />
-          Download CV
-        </ResumeDownloadLink>
-      )}
-      <MessageTime $role={message.role}>{formatMessageTime(message.createdAt)}</MessageTime>
-    </MessageBubble>
-  </MessageRow>
-);
-
-export default ChatMessage;
+export default function ChatMessage({
+  message,
+  onClose
+}: {
+  message: ChatbotMessage;
+  onClose: () => void;
+}) {
+  const assistant = message.role === 'assistant';
+  const actionHref = message.action
+    ? new URL(
+        message.action === 'resume' ? chatbotProfile.cvDownloadPath : '#contact',
+        document.baseURI
+      ).href
+    : undefined;
+  return (
+    <article
+      className={'chat-message ' + message.role}
+      aria-label={assistant ? 'Biplab’s AI' : 'You'}
+    >
+      {assistant && <HiSparkles className="reply-icon" aria-hidden="true" />}
+      <div>
+        <div className="bubble">
+          {assistant ? <Reply text={message.content} actionHref={actionHref} /> : message.content}
+          {assistant && actionHref && (
+            <ChatLink
+              href={actionHref}
+              label={message.action === 'resume' ? 'Download CV' : 'Open contact form'}
+              download={message.action === 'resume'}
+              onClick={message.action === 'contact' ? onClose : undefined}
+            />
+          )}
+        </div>
+        <time dateTime={message.createdAt}>{clock.format(new Date(message.createdAt))}</time>
+      </div>
+    </article>
+  );
+}

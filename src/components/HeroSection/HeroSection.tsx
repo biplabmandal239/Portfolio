@@ -1,55 +1,62 @@
-import Typewriter from 'typewriter-effect';
-import HeroImg from '../../images/biplabmandal.png';
-import { Bio } from '../../data/constants';
-import HeroBgAnimation from '../HeroBgAnimation/HeroBgAnimation';
 import {
-  HeroBg,
-  HeroContainer,
-  HeroInnerContainer,
-  HeroLeftContainer,
-  HeroRightContainer,
-  Highlight,
-  Img,
-  ResumeButton,
-  SubTitle,
-  TextLoop,
-  Title
-} from './style';
+  FiArrowDownRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMapPin
+} from 'react-icons/fi';
+import Portrait from './Portrait';
+import { chatbotProfile as profile } from '../../data/chatbotProfile';
 
-const HeroSection = () => (
-  <div id="about">
-    <HeroContainer>
-      <HeroBg>
-        <HeroBgAnimation />
-      </HeroBg>
-      <HeroInnerContainer>
-        <HeroLeftContainer id="Left">
-          <Title>
-            Hi, I am <br /> {Bio.name}
-          </Title>
-          <TextLoop>
-            I am a
-            <Highlight>
-              <Typewriter
-                options={{
-                  strings: Bio.roles,
-                  autoStart: true,
-                  loop: true
-                }}
-              />
-            </Highlight>
-          </TextLoop>
-          <SubTitle>{Bio.description}</SubTitle>
-          <ResumeButton href={Bio.resume} target="display">
-            Check Resume
-          </ResumeButton>
-        </HeroLeftContainer>
-        <HeroRightContainer id="Right">
-          <Img src={HeroImg} alt="Biplab Mandal portrait" />
-        </HeroRightContainer>
-      </HeroInnerContainer>
-    </HeroContainer>
-  </div>
-);
-
-export default HeroSection;
+export default function HeroSection() {
+  return (
+    <section id="about" className="hero">
+      <div className="wrap intro">
+        <div className="copy">
+          <div className="eyebrow">
+            <i /> Hello, I'm
+          </div>
+          <h1>
+            {profile.name}
+            <span>.</span>
+          </h1>
+          <p className="hero-headline">
+            Frontend Engineer <span>|</span> React &amp; TypeScript
+            <span className="headline-divider"> | </span>
+            <span className="headline-focus">AI-Powered Web &amp; Mobile Applications</span>
+          </p>
+          <p className="summary">
+            Frontend Developer skilled in{' '}
+            <strong>React.js, TypeScript, JavaScript, and Ionic</strong>. Experienced in responsive
+            web and mobile applications, <span>REST APIs</span>, and interactive maps. Proficient in
+            performance optimization, <span>AI integration, and Git.</span>
+          </p>
+          <div className="actions">
+            <a className="btn primary" href="#projects">
+              View projects <FiArrowDownRight />
+            </a>
+            <a className="btn" href={profile.cvDownloadPath} download>
+              <FiDownload /> Resume
+            </a>
+          </div>
+          <div className="socials">
+            <a aria-label="GitHub" href={profile.socialLinks.github}>
+              <FiGithub />
+            </a>
+            <a aria-label="LinkedIn" href={profile.socialLinks.linkedin}>
+              <FiLinkedin />
+            </a>
+            <a aria-label="Contact Biplab" href="#contact">
+              <FiMail />
+            </a>
+            <span>
+              <FiMapPin /> {profile.location}
+            </span>
+          </div>
+        </div>
+        <Portrait name={profile.name} />
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#e9a3fb"/><stop offset="1" stop-color="#6145d1"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#fff" opacity=".32"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v360H0z"/>
+  <circle cx="705" cy="200" r="200" fill="#ffffff20"/>
+  <text x="152" y="207" font-family="Segoe UI,sans-serif" font-weight="700" font-size="72" fill="#fff">SSuites</text>
+  <g transform="translate(700 186) rotate(-8)">
+    <rect x="-164" y="-116" width="328" height="232" rx="18" fill="#fff"/><path d="M-164 -72h328" stroke="#ddddef" stroke-width="3"/><path d="M-136 -94h52" stroke="url(#bg)" stroke-width="12" stroke-dasharray="12 8"/>
+    <g transform="translate(0 20) scale(1)">
+      <g fill="url(#bg)"><rect x="-62" y="-60" width="52" height="52" rx="11"/><rect x="6" y="-60" width="52" height="52" rx="11"/><rect x="-62" y="6" width="52" height="52" rx="11"/><rect x="6" y="6" width="52" height="52" rx="11"/></g>
+    </g>
+  </g>
+</svg>

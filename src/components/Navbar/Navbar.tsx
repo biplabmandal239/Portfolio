@@ -1,151 +1,68 @@
-import { useEffect, useRef, useState } from 'react';
-import { FaBars } from 'react-icons/fa';
-import { DiCssdeck } from 'react-icons/di';
-import { Bio } from '../../data/constants';
-import { NAVIGATION_SECTIONS, NavigationSectionId } from '../../utils/navigation';
-import { scrollToSection } from '../../utils/scrollToSection';
+import ChatbotWidget from '../Chatbot/ChatbotWidget';
+import { useState } from 'react';
+import { FiMenu, FiX, FiSun, FiMoon, FiArrowUpRight } from 'react-icons/fi';
+import { NAVIGATION_SECTIONS } from '../../utils/navigation';
 import { useActiveSection } from '../../utils/useActiveSection';
-import {
-  Brand,
-  BrandWrapper,
-  ButtonContainer,
-  GitHubButton,
-  MobileIcon,
-  MobileGitHubButton,
-  MobileLink,
-  MobileMenu,
-  Nav,
-  NavItems,
-  NavLink,
-  NavLogo,
-  NavbarContainer,
-  Span,
-  ThemeMenu,
-  ThemeMenuTitle,
-  ThemeOptionButton
-} from './style';
-import { NavbarProps } from './types';
 
-const Navbar = ({ darkMode, onThemeChange }: NavbarProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
-  const { activeSection, setActiveSection } = useActiveSection();
-  const themeMenuRef = useRef<HTMLDivElement>(null);
+interface Props {
+  darkMode: boolean;
+  onThemeChange: (dark: boolean) => void;
+}
 
-  const closeMenu = () => setIsOpen(false);
-  const closeThemeMenu = () => setIsThemeMenuOpen(false);
-
-  const handleSectionClick = (sectionId: NavigationSectionId): void => {
-    setActiveSection(sectionId);
-    scrollToSection(sectionId);
-    closeMenu();
-    closeThemeMenu();
-  };
-
-  const handleThemeSelect = (isDarkMode: boolean): void => {
-    onThemeChange(isDarkMode);
-    closeThemeMenu();
-  };
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent): void => {
-      if (!themeMenuRef.current?.contains(event.target as Node)) {
-        closeThemeMenu();
-      }
-    };
-
-    document.addEventListener('mousedown', handleOutsideClick);
-
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-    };
-  }, []);
-
+export default function Navbar({ darkMode, onThemeChange }: Props) {
+  const { activeSection } = useActiveSection();
+  const [open, setOpen] = useState(false);
   return (
-    <Nav>
-      <NavbarContainer>
-        <NavLogo>
-          <BrandWrapper ref={themeMenuRef}>
-            <Brand
-              onClick={(event) => {
-                event.preventDefault();
-                setIsThemeMenuOpen((open) => !open);
-              }}
-            >
-              <DiCssdeck size="3rem" />
-              <Span>Portfolio</Span>
-            </Brand>
-            {isThemeMenuOpen && (
-              <ThemeMenu>
-                <ThemeMenuTitle>Choose Theme</ThemeMenuTitle>
-                <ThemeOptionButton
-                  type="button"
-                  $active={darkMode}
-                  onClick={() => handleThemeSelect(true)}
-                >
-                  Dark
-                </ThemeOptionButton>
-                <ThemeOptionButton
-                  type="button"
-                  $active={!darkMode}
-                  onClick={() => handleThemeSelect(false)}
-                >
-                  Light
-                </ThemeOptionButton>
-              </ThemeMenu>
-            )}
-          </BrandWrapper>
-        </NavLogo>
-        <MobileIcon
-          type="button"
-          aria-label="Toggle menu"
-          onClick={() => setIsOpen((open) => !open)}
+    <header className="site-header" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+      <div className="wrap bar">
+        <a
+          className="brand"
+          href="#about"
+          onClick={() => setOpen(false)}
+          aria-label="Biplab Mandal home"
         >
-          <FaBars />
-        </MobileIcon>
-        <NavItems>
-          {NAVIGATION_SECTIONS.map((link) => (
-            <NavLink
-              key={link.sectionId}
-              href="/"
-              $isActive={activeSection === link.sectionId}
-              onClick={(event) => {
-                event.preventDefault();
-                handleSectionClick(link.sectionId);
-              }}
+          <span>&lt;</span>BM<span>/&gt;</span>
+        </a>
+        <nav id="navigation" className={open ? 'open' : ''}>
+          {NAVIGATION_SECTIONS.slice(0, -1).map(({ sectionId, label }) => (
+            <a
+              key={sectionId}
+              href={'#' + sectionId}
+              onClick={() => setOpen(false)}
+              aria-current={activeSection === sectionId ? 'location' : undefined}
             >
-              {link.label}
-            </NavLink>
+              {label}
+            </a>
           ))}
-        </NavItems>
-        <ButtonContainer>
-          <GitHubButton href={Bio.github} target="_blank" rel="noreferrer">
-            Github Profile
-          </GitHubButton>
-        </ButtonContainer>
-        {isOpen && (
-          <MobileMenu $isOpen={isOpen}>
-            {NAVIGATION_SECTIONS.map((link) => (
-              <MobileLink
-                key={link.sectionId}
-                href="/"
-                $isActive={activeSection === link.sectionId}
-                onClick={(event) => {
-                  event.preventDefault();
-                  handleSectionClick(link.sectionId);
-                }}
-              >
-                {link.label}
-              </MobileLink>
-            ))}
-            <MobileGitHubButton href={Bio.github} target="_blank" rel="noreferrer">
-              Github Profile
-            </MobileGitHubButton>
-          </MobileMenu>
-        )}
-      </NavbarContainer>
-    </Nav>
+        </nav>
+        <div
+          className="actions"
+          onClick={(e) => {
+            if (!(e.target as Element).closest('.menu')) setOpen(false);
+          }}
+        >
+          <button
+            className="icon"
+            aria-label={darkMode ? 'Use light theme' : 'Use dark theme'}
+            onClick={() => onThemeChange(!darkMode)}
+          >
+            {darkMode ? <FiSun /> : <FiMoon />}
+          </button>
+          <ChatbotWidget />
+          <a href="#contact" className="btn compact" onClick={() => setOpen(false)}>
+            Let's talk <FiArrowUpRight />
+          </a>
+          <button
+            className="icon menu"
+            aria-label="Toggle navigation"
+            aria-controls="navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
+      </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

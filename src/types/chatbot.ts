@@ -1,27 +1,38 @@
+import type { expertise } from '../data/expertise';
 import { EducationItem, ExperienceItem, ProjectItem, SkillCategory } from './portfolio';
 
 export type ChatRole = 'user' | 'assistant';
+
+type ChatAction = 'resume' | 'contact';
 
 export interface ChatbotMessage {
   id: string;
   role: ChatRole;
   content: string;
   createdAt: string;
-  showResumeDownload?: boolean;
+  action?: ChatAction;
 }
 
 export interface ChatbotReply {
   text: string;
-  showResumeDownload: boolean;
+  action?: ChatAction;
 }
 
 export interface PortfolioChatbotProfile {
   name: string;
   title: string;
   description: string;
-  email: string;
+
   location: string;
-  resumeUrl: string;
+  background: {
+    dateOfBirth: string;
+    hometown: string;
+    category: string;
+    religion: string;
+    maritalStatus: string;
+    class10: string;
+    class12: string;
+  };
   cvDownloadPath: string;
   socialLinks: {
     github: string;
@@ -29,6 +40,7 @@ export interface PortfolioChatbotProfile {
     twitter: string;
     facebook: string;
   };
+  expertise: typeof expertise;
   skills: SkillCategory[];
   experiences: ExperienceItem[];
   education: EducationItem[];

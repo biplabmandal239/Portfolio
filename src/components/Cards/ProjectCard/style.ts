@@ -25,15 +25,15 @@ export const Card = styled(ButtonBase)`
   }
 `;
 
-export const Image = styled(Box).attrs({ component: 'img' })`
+export const Image = styled.img<{ $cover: boolean }>`
   width: 100%;
   height: 180px;
   background-color: ${({ theme }) => theme.white};
   border-radius: ${radii.sm};
   box-shadow: ${sharedShadows.image};
-  object-fit: contain;
+  object-fit: ${({ $cover }) => ($cover ? 'cover' : 'contain')};
   object-position: center;
-  padding: 10px;
+  padding: ${({ $cover }) => ($cover ? 0 : '10px')};
 `;
 
 export const Tags = styled(Box)`

@@ -1,45 +1,32 @@
-import Timeline from '@mui/lab/Timeline';
-import TimelineDot from '@mui/lab/TimelineDot';
-import TimelineItem from '@mui/lab/TimelineItem';
-import TimelineSeparator from '@mui/lab/TimelineSeparator';
-import ExperienceCard from '../Cards/ExperienceCard/ExperienceCard';
 import { experiences } from '../../data/constants';
-import {
-  Container,
-  Description,
-  StyledTimelineConnector,
-  StyledTimelineContent,
-  TimelineSection,
-  Title,
-  Wrapper
-} from './style';
+import { FiBriefcase } from 'react-icons/fi';
 
-const Experience = () => (
-  <Container id="experience">
-    <Wrapper>
-      <Title>Experience</Title>
-      <Description>
-        My work experience as a software engineer and working on different companies and projects.
-      </Description>
-      <TimelineSection>
-        <Timeline>
-          {experiences.map((experience, index) => (
-            <TimelineItem key={experience.id}>
-              <TimelineSeparator>
-                <TimelineDot variant="outlined" color="secondary" />
-                {index !== experiences.length - 1 && (
-                  <StyledTimelineConnector />
-                )}
-              </TimelineSeparator>
-              <StyledTimelineContent>
-                <ExperienceCard experience={experience} />
-              </StyledTimelineContent>
-            </TimelineItem>
-          ))}
-        </Timeline>
-      </TimelineSection>
-    </Wrapper>
-  </Container>
-);
-
-export default Experience;
+export default function Experience() {
+  return (
+    <section className="wrap block" id="experience">
+      <h2>
+        Work experience<span>.</span>
+      </h2>
+      {experiences.map((job) => (
+        <article className="panel job" key={job.id}>
+          <div>
+            <div className="period">
+              <FiBriefcase /> {job.date}
+            </div>
+            <h3>{job.company}</h3>
+            <img className="company-logo" src={job.img} alt="" width={104} height={104} />
+          </div>
+          <div>
+            <h3>{job.role}</h3>
+            <p>{job.desc}</p>
+            <div className="chips">
+              {job.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
