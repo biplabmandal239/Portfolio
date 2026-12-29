@@ -1,64 +1,40 @@
-import { Fragment, useState } from 'react';
-import ProjectCard from '../Cards/ProjectCard/ProjectCard';
+import { useState } from 'react';
+import { isMobileApp } from '../../types/portfolio';
 import { projects } from '../../data/constants';
-import {
-  CardContainer,
-  Container,
-  Description,
-  StyledDivider,
-  Title,
-  ToggleButton,
-  ToggleButtonGroup,
-  Wrapper
-} from './style';
+import ProjectCard from '../Cards/ProjectCard/ProjectCard';
 import { ProjectFilter, ProjectsProps } from './types';
 
-const filters: ProjectFilter[] = ['all', 'web app', 'android app'];
+const filters = [
+  ['all', 'All projects'],
+  ['web', 'Web'],
+  ['mobile', 'Mobile']
+] as const;
 
-const getLabel = (filter: ProjectFilter): string => {
-  if (filter === 'all') {
-    return 'All';
-  }
-
-  return `${filter.toUpperCase()}${filter === 'machine learning' ? '' : "'S"}`;
-};
-
-const Projects = ({ setOpenModal }: ProjectsProps) => {
-  const [toggle, setToggle] = useState<ProjectFilter>('all');
-
-  const filteredProjects =
-    toggle === 'all' ? projects : projects.filter((item) => item.category === toggle);
-
+export default function Projects({ setOpenModal }: ProjectsProps) {
+  const [filter, setFilter] = useState<ProjectFilter>('all');
+  const visible = projects.filter(({ category }) => {
+    if (filter === 'mobile') return isMobileApp(category);
+    return filter === 'all' || category === 'Web App';
+  });
   return (
-    <Container id="projects">
-      <Wrapper>
-        <Title>Projects</Title>
-        <Description>
-          I have worked on a wide range of projects. From web apps to android apps. Here are some
-          of my projects.
-        </Description>
-        <ToggleButtonGroup>
-          {filters.map((filter, index) => (
-            <Fragment key={filter}>
-              <ToggleButton $active={toggle === filter} onClick={() => setToggle(filter)}>
-                {getLabel(filter)}
-              </ToggleButton>
-              {index < filters.length - 1 && <StyledDivider orientation="vertical" flexItem />}
-            </Fragment>
+    <section id="projects" className="wrap block">
+      <div className="section-top">
+        <h2>
+          Selected projects<span>.</span>
+        </h2>
+        <div className="filters" role="group" aria-label="Filter by platform">
+          {filters.map(([id, label]) => (
+            <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label}
+            </button>
           ))}
-        </ToggleButtonGroup>
-        <CardContainer>
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              setOpenModal={setOpenModal}
-            />
-          ))}
-        </CardContainer>
-      </Wrapper>
-    </Container>
+        </div>
+      </div>
+      <div className="projects" key={filter}>
+        {visible.map((project) => (
+          <ProjectCard key={project.id} project={project} setOpenModal={setOpenModal} />
+        ))}
+      </div>
+    </section>
   );
-};
-
-export default Projects;
+}

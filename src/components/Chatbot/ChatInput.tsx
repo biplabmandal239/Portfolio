@@ -1,53 +1,47 @@
-import SendRoundedIcon from '@mui/icons-material/SendRounded';
-import { FormEvent, KeyboardEvent } from 'react';
-import { Composer, HelperText, InputShell, SendButton, TextInput } from './style';
+import { FiArrowUp } from 'react-icons/fi';
+import { useLayoutEffect, useRef } from 'react';
 
 interface ChatInputProps {
-  errorMessage: string;
-  isLoading: boolean;
+  loading: boolean;
+  value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
-  value: string;
 }
 
-const ChatInput = ({
-  errorMessage,
-  isLoading,
-  onChange,
-  onSubmit,
-  value
-}: ChatInputProps) => {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
-    event.preventDefault();
-    onSubmit();
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      onSubmit();
-    }
-  };
+export default function ChatInput({ loading, value, onChange, onSubmit }: ChatInputProps) {
+  const input = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const element = input.current;
+    if (!element) return;
+    element.style.height = 'auto';
+    element.style.height = element.scrollHeight + 'px';
+  }, [value]);
 
   return (
-    <Composer onSubmit={handleSubmit}>
-      <InputShell $hasError={Boolean(errorMessage)}>
-        <TextInput
-          type="text"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Ask about skills, projects, education, or resume..."
-          aria-label="Type your message"
-          disabled={isLoading}
-        />
-        <SendButton type="submit" disabled={isLoading}>
-          <SendRoundedIcon fontSize="small" />
-        </SendButton>
-      </InputShell>
-      <HelperText>{errorMessage}</HelperText>
-    </Composer>
+    <form
+      className="composer"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
+      <textarea
+        ref={input}
+        rows={1}
+        aria-label="Type your message"
+        placeholder="Ask about Biplab…"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            onSubmit();
+          }
+        }}
+      />
+      <button type="submit" aria-label="Send message" disabled={loading || !value.trim()}>
+        <FiArrowUp />
+      </button>
+    </form>
   );
-};
-
-export default ChatInput;
+}

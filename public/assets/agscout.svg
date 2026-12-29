@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <title>AgScout | Farm fields at sunrise</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#82ccbc"/><stop offset=".66" stop-color="#fff0bb"/>
+    </linearGradient>
+    <pattern id="crops" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(57)">
+      <rect width="30" height="30" fill="#3a9465"/><path stroke="#55af67" stroke-width="14" d="M7 0v30"/>
+    </pattern>
+    <g id="tree"><path stroke="#244e40" stroke-width="5" d="M0 0v-25"/><ellipse cy="-40" rx="12" ry="36" fill="#155547"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v360H0z"/>
+  <circle cx="664" cy="126" r="65" fill="#fff7ce"/>
+  <path fill="#7ab7a0" d="M0 120Q160 40 340 144T700 140T960 80V360H0"/>
+  <path fill="#398778" d="M0 164Q150 90 380 166T800 142Q880 116 960 132V360H0"/>
+  <path fill="#e9c559" d="M0 234Q500 135 960 190V360H0"/>
+  <path fill="url(#crops)" d="M960 170Q580 196 330 360H960"/>
+  <path fill="#235e48" d="M0 151Q380 157 790 360H0"/>
+  <path fill="#103e37" d="M0 207Q330 202 680 360H0"/>
+  <path fill="none" stroke="#a0ca59" stroke-width="12" d="M0 248Q235 252 500 360M0 291Q180 293 340 360M0 333L150 360"/>
+  <use href="#tree" x="226" y="183"/><use href="#tree" x="258" y="190"/>
+  <use href="#tree" x="763" y="197"/><use href="#tree" x="793" y="194"/>
+  <path fill="#103e37" d="M480 43c-42 0-69 30-69 67 0 50 69 110 69 110s69-60 69-110c0-37-27-67-69-67Z"/>
+  <path fill="#c8ef85" d="M477 143q-8-60 47-63-2 53-47 63M469 135q-31-4-32-39 29 3 32 39"/>
+  <text x="480" y="295" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="62" stroke="#103e37" stroke-width="15" stroke-linejoin="round" paint-order="stroke" fill="#fff">AgScout</text>
+</svg>

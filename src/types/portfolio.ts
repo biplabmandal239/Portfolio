@@ -9,18 +9,18 @@ export interface SocialLinks {
 
 export interface BioData extends SocialLinks {
   name: string;
-  roles: string[];
+  title: string;
   description: string;
 }
 
 export interface SkillItem {
   name: string;
-  image: string;
 }
 
 export interface SkillCategory {
   title: string;
   skills: SkillItem[];
+  example?: string;
 }
 
 export interface ExperienceItem {
@@ -28,6 +28,7 @@ export interface ExperienceItem {
   img: string;
   role: string;
   company: string;
+  startedAt: string;
   date: string;
   desc: string;
   skills: string[];
@@ -51,19 +52,26 @@ export interface ProjectMember {
   linkedin: string;
 }
 
-export type ProjectCategory = 'web app' | 'android app' | 'machine learning';
+export type ProjectCategory = 'Web App' | 'Android App' | 'iOS App' | 'Machine Learning';
+
+export const isMobileApp = (category: ProjectCategory) =>
+  category === 'iOS App' || category === 'Android App';
 
 export interface ProjectItem {
   id: number;
   title: string;
-  date: string;
+  date?: string;
   description: string;
-  image: string;
+  image: string | [string, string];
+  imageAlt?: string;
+  imageLayout?: 'photo' | 'logo';
   tags: string[];
   category: ProjectCategory;
   showCodeButton: boolean;
   github: string;
   webapp: string;
+
+  contributions: string[];
   member?: ProjectMember[];
 }
 

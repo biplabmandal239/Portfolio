@@ -6,6 +6,7 @@
     "@emailjs/browser": "^3.11.0",
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@mui/icons-material": "^5.11.16",
     "@mui/lab": "^5.0.0-alpha.130",
     "@mui/material": "^5.13.1",
@@ -30,7 +31,7 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node -e \"console.log('No test runner is configured for Vite yet.')\"",
+    "test": "node scripts/test-chatbot.mjs",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },

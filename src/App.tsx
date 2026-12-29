@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 import Contact from './components/Contact/Contact';
-import ChatbotWidget from './components/Chatbot/ChatbotWidget';
 import Education from './components/Education/Education';
 import Experience from './components/Experience/Experience';
 import Footer from './components/Footer/Footer';
@@ -13,7 +12,7 @@ import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
 import { ProjectModalState } from './types/portfolio';
 import { darkTheme, lightTheme } from './styles/theme';
-import { AccentWrapper, Body } from './AppStyle';
+
 import './App.css';
 
 const THEME_STORAGE_KEY = 'portfolio-theme';
@@ -41,24 +40,20 @@ const App = () => {
   return (
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
       <Router>
-        <Navbar darkMode={darkMode} onThemeChange={handleThemeChange} />
-        <Body>
-          <HeroSection />
-          <AccentWrapper>
+        <div className={darkMode ? 'site' : 'site light'}>
+          <Navbar darkMode={darkMode} onThemeChange={handleThemeChange} />
+          <main>
+            <HeroSection />
+            <Projects setOpenModal={setOpenModal} />
             <Skills />
             <Experience />
-          </AccentWrapper>
-          <Projects openModal={openModal} setOpenModal={setOpenModal} />
-          <AccentWrapper>
             <Education />
             <Contact />
-          </AccentWrapper>
+          </main>
           <Footer />
-          <ChatbotWidget />
-          {openModal.state && (
-            <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
-          )}
-        </Body>
+
+          {openModal.state && <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />}
+        </div>
       </Router>
     </ThemeProvider>
   );

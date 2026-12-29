@@ -1,36 +1,25 @@
-import {
-  Card,
-  Date,
-  Description,
-  Details,
-  Image,
-  MemberAvatar,
-  Members,
-  Tag,
-  Tags,
-  Title
-} from './style';
+import ProjectArtwork from '../../ProjectArtwork';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { ProjectCardProps } from './types';
 
-const ProjectCard = ({ project, setOpenModal }: ProjectCardProps) => (
-  <Card onClick={() => setOpenModal({ state: true, project })}>
-    <Image src={project.image} alt={project.title} />
-    <Tags>
-      {project.tags.map((tag) => (
-        <Tag key={`${project.id}-${tag}`} label={tag} size="small" />
-      ))}
-    </Tags>
-    <Details>
-      <Title>{project.title}</Title>
-      <Date>{project.date}</Date>
-      <Description>{project.description}</Description>
-    </Details>
-    <Members>
-      {project.member?.map((member) => (
-        <MemberAvatar key={`${project.id}-${member.name}`} src={member.img} alt={member.name} />
-      ))}
-    </Members>
-  </Card>
-);
-
-export default ProjectCard;
+export default function ProjectCard({ project, setOpenModal }: ProjectCardProps) {
+  return (
+    <button className="panel project" onClick={() => setOpenModal({ state: true, project })}>
+      <span className="cover">
+        <ProjectArtwork project={project} />
+        <span className="platform-label">{project.category}</span>
+      </span>
+      <span className="card-body">
+        <strong>
+          {project.title} <FiArrowUpRight />
+        </strong>
+        <span className="muted">{project.description}</span>
+        <span className="chips">
+          {project.tags.slice(0, 3).map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </span>
+      </span>
+    </button>
+  );
+}

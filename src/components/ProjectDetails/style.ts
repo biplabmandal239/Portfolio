@@ -51,7 +51,7 @@ export const CloseButton = styled(IconButton)`
   }
 `;
 
-export const Image = styled(Box).attrs({ component: 'img' })`
+export const Image = styled.img`
   width: 100%;
   object-fit: cover;
   border-radius: 12px;
@@ -148,6 +148,17 @@ export const Label = styled(Typography)`
   }
 `;
 
+export const Contributions = styled.ul`
+  margin: 0 6px 10px;
+  padding-left: 20px;
+  line-height: 1.5;
+
+  li + li { margin-top: 8px; }
+  li::marker { color: ${({ theme }) => theme.primary}; }
+
+  @media (max-width: 600px) { font-size: 14px; }
+`;
+
 export const Members = styled(Stack)`
   margin: 12px 6px;
 
@@ -203,7 +214,7 @@ export const ButtonGroup = styled(Stack)`
   margin: 12px 0;
 `;
 
-export const ActionButton = styled(Button)<{ $dull?: boolean }>`
+export const ActionButton = styled(Button)<{ component: 'a'; target: string; rel: string; $dull?: boolean }>`
   &.MuiButton-root {
     width: 100%;
     text-align: center;
